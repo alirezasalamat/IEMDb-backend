@@ -11,8 +11,8 @@ build:
     - docker login -u "$QUAY_USER" -p "$QUAY_PASSWORD" quay.io
   
   script:
-    - docker build --pull -t quay.io/alireza_salamat/iemdb/backend:$CI_BUILD_REF .
-    - docker push quay.io/alireza_salamat/iemdb/backend:$CI_BUILD_REF
+    - docker build --pull -t quay.io/alireza_salamat/iemdb:backend .
+    - docker push quay.io/alireza_salamat/iemdb:backend
 
   # Run this job in a branch where a Dockerfile exists
   rules:
@@ -27,4 +27,4 @@ deploy:
   stage: deploy
   when: manual
   script:
-    - kubectl --kubeconfig $KUBE_CONFIG set image deployment/backend backend=quay.io/alireza_salamat/iemdb/backend:$CI_BUILD_REF
+    - kubectl --kubeconfig $KUBE_CONFIG set image deployment/backend backend=quay.io/alireza_salamat/iemdb:backend
