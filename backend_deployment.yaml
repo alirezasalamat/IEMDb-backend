@@ -23,7 +23,7 @@ spec:
         app: backend
     spec:
       containers:
-      - image: quay.io/alireza_salamat/iemdb/backend
+      - image: quay.io/alireza_salamat/iemdb:backend
         imagePullPolicy: Always
         name: backend
         ports:
