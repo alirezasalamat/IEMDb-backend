@@ -22,9 +22,9 @@ build:
 
 deploy:
   image: quay.io/alizare1/bolbolestan:kubectl-ovpn
-  before_script:
-    - openvpn --config $OVPN_CONFIG --daemon
+  # before_script:
+  #   - openvpn --config $OVPN_CONFIG --daemon
   stage: deploy
-  when: manual
+  # when: manual
   script:
     - kubectl --kubeconfig $KUBE_CONFIG set image deployment/backend backend=quay.io/alireza_salamat/iemdb:backend
